@@ -1,5 +1,5 @@
 // Spin destination selector:
-// 1 = Banaras
+// 1 = Banaras (Varanasi / Kashi)
 // 2 = Puri
 // 3 = Kedarnath
 // 4 = Ayodhya
