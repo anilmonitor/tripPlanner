@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>how developers plan their trip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --surface: #ffffff;
+      --ink: #141414;
+      --muted: #5c574f;
+      --spin-yellow: #ffe566;
+      --banaras: #ff6b4a;
+      --puri: #2ec4b6;
+      --kedarnath: #4ea8de;
+      --ayodhya: #ffb703;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(20, 20, 20, 0.08) 1.1px, transparent 0);
+      background-size: 20px 20px;
+      color: var(--ink);
+      font-family: "Space Grotesk", "Segoe UI", system-ui, -apple-system, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 16px 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top-right icon-only audio button */
+    .sound-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 90;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 110ms ease, box-shadow 110ms ease, background-color 140ms ease;
+    }
+
+    .sound-toggle:hover {
+      background: var(--spin-yellow);
+    }
+
+    .sound-toggle:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .sound-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Main Stage */
+    .stage {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+
+    /* Gen-Z Top Header */
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      padding-top: 6px;
+    }
+
+    .vibe-sticker {
+      display: inline-block;
+      background: var(--spin-yellow);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: lowercase;
+      transform: rotate(-2deg);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .hero-title {
+      font-family: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(22px, 4.8vw, 38px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+      max-width: 580px;
+    }
+
+    /* Circular 4-Box Board */
+    .circle-board {
+      position: relative;
+      width: min(90vw, 430px);
+      height: min(90vw, 430px);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      place-items: center;
+    }
+
+    .circle-track {
+      position: absolute;
+      inset: 16.67%;
+      border-radius: 50%;
+      border: 2px dashed rgba(20, 20, 20, 0.25);
+      pointer-events: none;
+    }
+
+    /* 4 Clockwise Boxes: Top -> Right -> Bottom -> Left */
+    .place-box {
+      --accent: var(--ink);
+      position: relative;
+      z-index: 2;
+      width: clamp(92px, 25vw, 134px);
+      height: clamp(74px, 19.5vw, 98px);
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition:
+        transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 140ms ease,
+        background-color 130ms ease,
+        opacity 200ms ease;
+    }
+
+    .place-box[data-index="0"] {
+      grid-column: 2;
+      grid-row: 1;
+      --accent: var(--banaras);
+    }
+
+    .place-box[data-index="1"] {
+      grid-column: 3;
+      grid-row: 2;
+      --accent: var(--puri);
+    }
+
+    .place-box[data-index="2"] {
+      grid-column: 2;
+      grid-row: 3;
+      --accent: var(--kedarnath);
+    }
+
+    .place-box[data-index="3"] {
+      grid-column: 1;
+      grid-row: 2;
+      --accent: var(--ayodhya);
+    }
+
+    .box-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 1.5px solid var(--ink);
+      background: var(--accent);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 130ms ease, transform 140ms ease;
+    }
+
+    .box-badge svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .place-name {
+      font-family: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(15px, 3.8vw, 20px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    /* Highlight while spinning */
+    .place-box.is-active {
+      background: var(--accent);
+      transform: translate(-2px, -2px) scale(1.06);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .place-box.is-active .box-badge {
+      background: var(--surface);
+    }
+
+    /* Dimmed losers */
+    .place-box.is-dimmed {
+      opacity: 0.42;
+      transform: scale(0.94);
+      box-shadow: 2px 2px 0 rgba(20, 20, 20, 0.35);
+    }
+
+    /* Locked final winner */
+    .place-box.is-winner {
+      background: var(--accent);
+      transform: translate(-2px, -3px) scale(1.09);
+      box-shadow: 7px 7px 0 var(--ink);
+      animation: stickerPop 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .place-box.is-winner .box-badge {
+      background: var(--surface);
+      transform: rotate(-6deg);
+    }
+
+    @keyframes stickerPop {
+      0% { transform: scale(1); }
+      55% { transform: translate(-3px, -5px) scale(1.14); }
+      100% { transform: translate(-2px, -3px) scale(1.09); }
+    }
+
+    /* Center Spin Hub */
+    .center-hub {
+      grid-column: 2;
+      grid-row: 2;
+      position: relative;
+      z-index: 3;
+      width: clamp(88px, 22vw, 120px);
+      height: clamp(88px, 22vw, 120px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pointer-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 80ms linear, opacity 160ms ease;
+    }
+
+    .pointer-ring.is-visible {
+      opacity: 1;
+    }
+
+    .pointer-ring::before {
+      content: "";
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-bottom: 13px solid var(--ink);
+    }
+
+    .spin-btn {
+      appearance: none;
+      width: clamp(72px, 18vw, 96px);
+      height: clamp(72px, 18vw, 96px);
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--spin-yellow);
+      color: var(--ink);
+      font-family: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(14px, 3.3vw, 17px);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: lowercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 4px 4px 0 var(--ink);
+      transition: transform 110ms ease, box-shadow 110ms ease, background-color 140ms ease;
+    }
+
+    .spin-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .spin-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .spin-btn:disabled {
+      cursor: wait;
+      background: var(--surface);
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* Winner Pill */
+    .picked-line {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(15px, 3.8vw, 19px);
+      font-weight: 700;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(6px) scale(0.96);
+      transition: opacity 200ms ease, transform 200ms ease;
+      pointer-events: none;
+    }
+
+    .picked-line.is-shown {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-top: 10px;
+      text-align: center;
+    }
+
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      transition: transform 110ms ease, box-shadow 110ms ease, background-color 140ms ease;
+    }
+
+    .ig-link:hover {
+      background: var(--spin-yellow);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .ig-link svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Puri Expanded Center Showcase */
+    .puri-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(20, 20, 20, 0.56);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 700ms ease;
+    }
+
+    .puri-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .puri-showcase {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 50;
+      width: min(92vw, 680px);
+      height: min(86vh, 520px);
+      background: var(--puri);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 10px 10px 0 var(--ink);
+      color: var(--ink);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translate(-50%, -50%) scale(1);
+      transform-origin: center center;
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .puri-showcase.is-centered {
+      height: auto;
+      max-height: 90vh;
+    }
+
+    .puri-showcase.is-hud {
+      top: 14px;
+      width: min(92vw, 480px);
+      border-radius: 999px;
+      box-shadow: 5px 5px 0 var(--ink);
+      transform: translate(-50%, 0) scale(1) !important;
+      transition: top 450ms cubic-bezier(0.22, 1, 0.36, 1), width 450ms ease, transform 450ms ease !important;
+      z-index: 80;
+    }
+
+    .puri-showcase.is-hud .puri-full-view {
+      padding: 8px 14px;
+      gap: 0;
+    }
+
+    .puri-showcase.is-hud .puri-gallery,
+    .puri-showcase.is-hud .puri-actions {
+      display: none;
+    }
+
+    .puri-hud-actions {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .puri-showcase.is-hud .puri-hud-actions {
+      display: inline-flex;
+    }
+
+    .puri-mini-view {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px;
+    }
+
+    .puri-showcase.is-expanded .puri-mini-view {
+      display: none;
+    }
+
+    .puri-full-view {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding: 18px 18px 16px;
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+
+    .puri-showcase.is-expanded .puri-full-view {
+      display: flex;
+      animation: fadeUpQuick 260ms ease;
+    }
+
+    @keyframes fadeUpQuick {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .puri-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .puri-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .puri-big-title {
+      font-family: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .puri-loud-tag {
+      display: inline-block;
+      background: var(--spin-yellow);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: lowercase;
+      transform: rotate(-3deg);
+      box-shadow: 2px 2px 0 var(--ink);
+      animation: pulseSticker 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseSticker {
+      from { transform: rotate(-3deg) scale(1); }
+      to { transform: rotate(2deg) scale(1.07); }
+    }
+
+    .puri-close-btn {
+      appearance: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 2px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 2px 0 var(--ink);
+      flex-shrink: 0;
+    }
+
+    .puri-close-btn:hover {
+      background: var(--spin-yellow);
+    }
+
+    .puri-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .puri-photo-card {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 3px 3px 0 var(--ink);
+      opacity: 0;
+      transform: scale(0.76) rotate(var(--tilt, 0deg));
+      transition:
+        opacity 240ms ease,
+        transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 150ms ease;
+      cursor: pointer;
+    }
+
+    .puri-photo-card:nth-child(odd) { --tilt: -1.5deg; }
+    .puri-photo-card:nth-child(even) { --tilt: 1.5deg; }
+
+    .puri-photo-card.is-revealed {
+      opacity: 1;
+      transform: scale(1) rotate(var(--tilt, 0deg));
+      animation: photoLoudPop 340ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .puri-photo-card.is-revealed:hover {
+      transform: scale(1.04) rotate(0deg);
+      box-shadow: 5px 5px 0 var(--ink);
+      z-index: 2;
+    }
+
+    @keyframes photoLoudPop {
+      0% { opacity: 0; transform: scale(0.65) rotate(-5deg); }
+      65% { opacity: 1; transform: scale(1.06) rotate(2deg); }
+      100% { opacity: 1; transform: scale(1) rotate(var(--tilt, 0deg)); }
+    }
+
+    .puri-photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: var(--bg);
+      overflow: hidden;
+      border-bottom: 2px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .puri-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .puri-photo-fallback {
+      padding: 10px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .puri-photo-cap {
+      padding: 6px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .puri-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .puri-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    .puri-respin-btn {
+      appearance: none;
+      border: 2px solid var(--ink);
+      background: var(--spin-yellow);
+      color: var(--ink);
+      font-family: "Bricolage Grotesque", "Space Grotesk", system-ui, sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 110ms ease, box-shadow 110ms ease;
+    }
+
+    .puri-respin-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .puri-respin-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    /* 100-Photo Upward Tsunami Layer */
+    .tsunami-ocean-surge {
+      position: fixed;
+      inset: 0;
+      z-index: 42;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 50% 100%, rgba(46, 196, 182, 0.52) 0%, rgba(28, 107, 120, 0.28) 55%, transparent 88%),
+        linear-gradient(0deg, rgba(28, 107, 120, 0.68) 0%, rgba(46, 196, 182, 0.26) 42%, transparent 85%);
+      transform: translateY(35%);
+      transition: opacity 700ms ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tsunami-ocean-surge.is-surging {
+      opacity: 1;
+      transform: translateY(0%);
+    }
+
+    .tsunami-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .tsunami-stage.is-back {
+      z-index: 46;
+    }
+
+    .tsunami-stage.is-front {
+      z-index: 62;
+    }
+
+    .puri-showcase {
+      z-index: 56;
+    }
+
+    .tsunami-photo {
+      position: fixed;
+      bottom: -420px;
+      left: var(--x, 50vw);
+      width: var(--w, 300px);
+      background: var(--surface);
+      border: 2.5px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 6px 6px 0 var(--ink);
+      overflow: hidden;
+      will-change: transform, opacity;
+      animation: tsunamiRise var(--dur, 5.8s) linear forwards;
+    }
+
+    .tsunami-photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #d7f3f0;
+      border-bottom: 2px solid var(--ink);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tsunami-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .tsunami-photo-meta {
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .tsunami-photo-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tsunami-photo-num {
+      flex-shrink: 0;
+      background: var(--spin-yellow);
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    @keyframes tsunamiRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(var(--r0, -2deg));
+      }
+      7% {
+        opacity: 1;
+        transform: translate3d(0, -14vh, 0) rotate(var(--r1, 1deg));
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0.1;
+        transform: translate3d(var(--dx, 0px), -165vh, 0) rotate(var(--r2, -1deg));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .puri-full-view {
+        padding: 14px 12px;
+        gap: 11px;
+      }
+      .puri-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+      .tsunami-photo {
+        transform-origin: center center;
+      }
+      .puri-showcase.is-hud {
+        width: calc(100vw - 74px);
+        left: 12px !important;
+        transform: translate(0, 0) scale(1) !important;
+      }
+      .puri-big-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="sound-toggle" id="soundToggle" aria-label="Mute sound" aria-pressed="true">
+    <svg id="soundOnIcon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+      <path d="M18.5 6a9 9 0 0 1 0 12" />
+    </svg>
+    <svg id="soundOffIcon" viewBox="0 0 24 24" aria-hidden="true" style="display:none;">
+      <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+      <path d="m21 9-6 6" />
+      <path d="m15 9 6 6" />
+    </svg>
+  </button>
+
+  <main class="stage">
+    <header class="hero-top">
+      <span class="vibe-sticker">next trip guess?</span>
+      <h1 class="hero-title">how developers plan their trip</h1>
+    </header>
+
+    <section class="circle-board" aria-label="Next trip spinner">
+      <div class="circle-track" aria-hidden="true"></div>
+
+      <article class="place-box" data-index="0">
+        <span class="box-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3c2 2.5 3.5 4.8 3.5 7.2a3.5 3.5 0 1 1-7 0C8.5 7.8 10 5.5 12 3Z" />
+            <path d="M4 19c2.5 1.2 5 1.2 7.5 0s5-1.2 8.5 0" />
+          </svg>
+        </span>
+        <h2 class="place-name">Banaras</h2>
+      </article>
+
+      <article class="place-box" data-index="1">
+        <span class="box-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="3.5" />
+            <path d="M3 17c2.5-1.4 5-1.4 7.5 0s5 1.4 10.5 0" />
+          </svg>
+        </span>
+        <h2 class="place-name">Puri</h2>
+      </article>
+
+      <article class="place-box" data-index="2">
+        <span class="box-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 19 9.5 7l4.5 7.5 2.5-3.5L21 19H3Z" />
+          </svg>
+        </span>
+        <h2 class="place-name">Kedarnath</h2>
+      </article>
+
+      <article class="place-box" data-index="3">
+        <span class="box-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3v3" />
+            <path d="m8 10 4-4 4 4" />
+            <path d="M6 20v-8h12v8" />
+            <path d="M10 20v-4a2 2 0 0 1 4 0v4" />
+            <path d="M4 20h16" />
+          </svg>
+        </span>
+        <h2 class="place-name">Ayodhya</h2>
+      </article>
+
+      <div class="center-hub">
+        <div class="pointer-ring" id="pointerRing" aria-hidden="true"></div>
+        <button type="button" class="spin-btn" id="spinBtn">spin</button>
+      </div>
+    </section>
+
+    <div class="picked-line" id="pickedLine" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <a
+      class="ig-link"
+      href="https://instagram.com/anilmonitor"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" stroke="none" />
+      </svg>
+      <span>Instagram @anilmonitor</span>
+    </a>
+  </footer>
+
+  <div class="puri-backdrop" id="puriBackdrop" aria-hidden="true"></div>
+  <div class="tsunami-ocean-surge" id="tsunamiOceanSurge" aria-hidden="true"></div>
+  <div class="tsunami-stage is-back" id="tsunamiBack" aria-hidden="true"></div>
+  <section class="puri-showcase" id="puriShowcase" aria-label="Puri showcase">
+    <div class="puri-mini-view">
+      <span class="box-badge" style="background: var(--surface);" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="3.5" />
+          <path d="M3 17c2.5-1.4 5-1.4 7.5 0s5 1.4 10.5 0" />
+        </svg>
+      </span>
+      <span class="place-name">Puri</span>
+    </div>
+
+    <div class="puri-full-view">
+      <div class="puri-head">
+        <div class="puri-head-left">
+          <h2 class="puri-big-title">Puri!</h2>
+          <span class="puri-loud-tag" id="puriLoudTag">jai jagannath 0 / 100</span>
+        </div>
+        <div class="puri-hud-actions">
+          <button type="button" class="puri-respin-btn" id="puriHudRespinBtn" style="padding: 5px 12px; font-size: 12px;">spin again</button>
+        </div>
+        <button type="button" class="puri-close-btn" id="puriCloseBtn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="puri-gallery" id="puriGallery"></div>
+
+      <div class="puri-actions">
+        <span class="puri-note" id="puriCountNote">Shri Jagannath Ji &amp; Temple · 100 photos</span>
+        <button type="button" class="puri-respin-btn" id="puriRespinBtn">spin again</button>
+      </div>
+    </div>
+  </section>
+  <div class="tsunami-stage is-front" id="tsunamiFront" aria-hidden="true"></div>
+  <audio id="puriSong" src="jaganathSunami.mp3" preload="auto" loop></audio>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      const names = ["Banaras", "Puri", "Kedarnath", "Ayodhya"];
+      const TOTAL_TSUNAMI_PHOTOS = 100;
+      const puriPhotos = [
+        {
+          title: "Shri Jagannath Ji — Nandighosha",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Lord_Jagannath_inside_Nandighosha_in_2023_Puri_Ratha_Jatra.jpg/960px-Lord_Jagannath_inside_Nandighosha_in_2023_Puri_Ratha_Jatra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Shri Jagannath Temple, Puri",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Shri_Jagannath_Temple%2CPuri.jpg/960px-Shri_Jagannath_Temple%2CPuri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Pahandi — Lord Jagannath Ji",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Pahandi_of_Lord_Jagannath_in_2023_Puri_Ratha_Jatra.jpg/960px-Pahandi_of_Lord_Jagannath_in_2023_Puri_Ratha_Jatra.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Ji — Badasinghar Besha",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Badasinghar_Besha_of_Mahaprabhu.jpg/500px-Badasinghar_Besha_of_Mahaprabhu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Temple At Night",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Lord_Jagannath_temple_at_night.jpg/960px-Lord_Jagannath_temple_at_night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Ji — Abakasha Besha",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Abakasha_Besha.jpg/500px-Abakasha_Besha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Nandighosha Ratha — Jagannath Ji",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Lord_Jagannath%27s_Nandighosha_Ratha_at_Puri_in_2024.jpg/960px-Lord_Jagannath%27s_Nandighosha_Ratha_at_Puri_in_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Shri Jagannath Temple View",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Jagannath_Temple_%E2%80%93Puri_%E2%80%93_Odisha_%E2%80%9320200911_060652.jpg/960px-Jagannath_Temple_%E2%80%93Puri_%E2%80%93_Odisha_%E2%80%9320200911_060652.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Ji — Bamana Besha",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Bamana_Besha_2.jpg/500px-Bamana_Besha_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Temple Singhadwara",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Jagannath_Temple%2C_Puri_03.jpg/500px-Jagannath_Temple%2C_Puri_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Ji — Banka Chuda Besha",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Banka_Chuda_Besha.jpg/500px-Banka_Chuda_Besha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Temple Courtyard",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Jagannath_Temple%2C_Puri_07.jpg/960px-Jagannath_Temple%2C_Puri_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Ji — Banabhoji Besha",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Banabhoji_Besha.jpg/500px-Banabhoji_Besha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Temple Spire",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Jagannath_Temple%2C_Puri_04.jpg/500px-Jagannath_Temple%2C_Puri_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Lord Jagannath Ratha Darshan",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Nandighosha_Ratha_%28Cart_of_Lord_Jagannath%29_at_Puri_in_2024.jpg/960px-Nandighosha_Ratha_%28Cart_of_Lord_Jagannath%29_at_Puri_in_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Temple Complex",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Jagannath_Temple%2C_Puri_06.jpg/500px-Jagannath_Temple%2C_Puri_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Mahaprabhu Badasinghara Besha",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Badasinghara_Besha.jpg/500px-Badasinghara_Besha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Aruna Stambha — Jagannath Temple",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Jagannath_Temple%2C_Puri_10_-_Arun.jpg/500px-Jagannath_Temple%2C_Puri_10_-_Arun.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Yatra, Puri",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Annual_chariot_festival_%27Jagannath_Yatra%27%2C_Puri_Odisha.jpg/960px-Annual_chariot_festival_%27Jagannath_Yatra%27%2C_Puri_Odisha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Temple Gates",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Jagannath_Temple_%E2%80%93_Puri_%E2%80%93_Odisha_%E2%80%93_20200911_055934.jpg/960px-Jagannath_Temple_%E2%80%93_Puri_%E2%80%93_Odisha_%E2%80%93_20200911_055934.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Jagannath Temple Stonework",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Jagannath_Temple%2C_Puri_08.jpg/500px-Jagannath_Temple%2C_Puri_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Nandighosha Ratha — Puri",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Nandighosha_Ratha_of_Lord_Jagannath_at_Puri_in_2024.jpg/960px-Nandighosha_Ratha_of_Lord_Jagannath_at_Puri_in_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Puri Ratha Yatra",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Jagannath_Rath_Yatra_Puri_Odisha.jpg/500px-Jagannath_Rath_Yatra_Puri_Odisha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        },
+        {
+          title: "Puri Sea Beach",
+          url: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Puri_Sea_Beach_viewed_from_the_light_house.jpg/960px-Puri_Sea_Beach_viewed_from_the_light_house.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+        }
+      ];
+
+      const boxes = Array.from(document.querySelectorAll(".place-box"));
+      const spinBtn = document.getElementById("spinBtn");
+      const pointerRing = document.getElementById("pointerRing");
+      const pickedLine = document.getElementById("pickedLine");
+      const soundToggle = document.getElementById("soundToggle");
+      const soundOnIcon = document.getElementById("soundOnIcon");
+      const soundOffIcon = document.getElementById("soundOffIcon");
+      const puriBackdrop = document.getElementById("puriBackdrop");
+      const tsunamiOceanSurge = document.getElementById("tsunamiOceanSurge");
+      const tsunamiBack = document.getElementById("tsunamiBack");
+      const tsunamiFront = document.getElementById("tsunamiFront");
+      const puriShowcase = document.getElementById("puriShowcase");
+      const puriGallery = document.getElementById("puriGallery");
+      const puriLoudTag = document.getElementById("puriLoudTag");
+      const puriCountNote = document.getElementById("puriCountNote");
+      const puriCloseBtn = document.getElementById("puriCloseBtn");
+      const puriRespinBtn = document.getElementById("puriRespinBtn");
+      const puriHudRespinBtn = document.getElementById("puriHudRespinBtn");
+      const puriSong = document.getElementById("puriSong");
+
+      let isSpinning = false;
+      let currentIndex = 0;
+      let pointerAngle = 0;
+      let soundEnabled = true;
+      let audioCtx = null;
+      let masterOut = null;
+      let puriTimers = [];
+      let activeRoarNodes = [];
+      let puriSongWanted = false;
+
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+            const comp = audioCtx.createDynamicsCompressor();
+            comp.threshold.setValueAtTime(-12, audioCtx.currentTime);
+            comp.ratio.setValueAtTime(6, audioCtx.currentTime);
+            comp.connect(audioCtx.destination);
+            masterOut = comp;
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume();
+          }
+          return audioCtx;
+        } catch (_err) {
+          return null;
+        }
+      }
+
+      function playSpinTick(progress) {
+        const ctx = ensureAudio();
+        if (!ctx || !masterOut) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const startFreq = 660 - progress * 160;
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(startFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(210, now + 0.038);
+
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+          osc.connect(gain);
+          gain.connect(masterOut);
+          osc.start(now);
+          osc.stop(now + 0.048);
+        } catch (_err) {
+          // Ignore audio errors
+        }
+      }
+
+      function playSelectChime() {
+        const ctx = ensureAudio();
+        if (!ctx || !masterOut) return;
+        try {
+          const notes = [523.25, 659.25, 783.99];
+          const base = ctx.currentTime;
+          notes.forEach((freq, idx) => {
+            const start = base + idx * 0.075;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, start);
+
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.14, start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.42);
+
+            osc.connect(gain);
+            gain.connect(masterOut);
+            osc.start(start);
+            osc.stop(start + 0.45);
+          });
+        } catch (_err) {
+          // Ignore audio errors
+        }
+      }
+
+      function playLoudSwell() {
+        const ctx = ensureAudio();
+        if (!ctx || !masterOut) return;
+        try {
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(165, now);
+          osc.frequency.exponentialRampToValueAtTime(440, now + 1.05);
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(320, now);
+          filter.frequency.exponentialRampToValueAtTime(1800, now + 1.05);
+
+          gain.gain.setValueAtTime(0.01, now);
+          gain.gain.linearRampToValueAtTime(0.18, now + 0.95);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 1.15);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterOut);
+          osc.start(now);
+          osc.stop(now + 1.16);
+        } catch (_err) {
+          // Ignore audio errors
+        }
+      }
+
+      function playLoudFanfare() {
+        const ctx = ensureAudio();
+        if (!ctx || !masterOut) return;
+        try {
+          const now = ctx.currentTime;
+
+          // Deep impact hit
+          const bass = ctx.createOscillator();
+          const bassGain = ctx.createGain();
+          bass.type = "sine";
+          bass.frequency.setValueAtTime(140, now);
+          bass.frequency.exponentialRampToValueAtTime(48, now + 0.35);
+          bassGain.gain.setValueAtTime(0.45, now);
+          bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          bass.connect(bassGain);
+          bassGain.connect(masterOut);
+          bass.start(now);
+          bass.stop(now + 0.44);
+
+          // Loud hype arpeggio chord
+          const fanfareNotes = [523.25, 659.25, 783.99, 1046.5];
+          fanfareNotes.forEach((freq, idx) => {
+            const start = now + idx * 0.065;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.24, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.65);
+            osc.connect(gain);
+            gain.connect(masterOut);
+            osc.start(start);
+            osc.stop(start + 0.68);
+          });
+        } catch (_err) {
+          // Ignore audio errors
+        }
+      }
+
+      function playPhotoPop(idx) {
+        const ctx = ensureAudio();
+        if (!ctx || !masterOut) return;
+        try {
+          const now = ctx.currentTime;
+          const pitches = [587.33, 659.25, 739.99, 783.99, 880, 1046.5];
+          const freq = pitches[idx % pitches.length];
+
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq * 0.85, now);
+          osc.frequency.exponentialRampToValueAtTime(freq, now + 0.05);
+
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+
+          osc.connect(gain);
+          gain.connect(masterOut);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } catch (_err) {
+          // Ignore audio errors
+        }
+      }
+
+      function primePuriSong() {
+        if (!puriSong) return;
+        try {
+          puriSong.muted = true;
+          const p = puriSong.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => {
+              puriSong.pause();
+              puriSong.currentTime = 0;
+              puriSong.muted = !soundEnabled;
+            }).catch(() => {
+              puriSong.muted = !soundEnabled;
+            });
+          } else {
+            puriSong.pause();
+            puriSong.currentTime = 0;
+            puriSong.muted = !soundEnabled;
+          }
+        } catch (_err) {
+          puriSong.muted = !soundEnabled;
+        }
+      }
+
+      function startPuriSong() {
+        puriSongWanted = true;
+        if (!puriSong) return;
+        try {
+          puriSong.currentTime = 0;
+          puriSong.volume = 1.0;
+          puriSong.muted = !soundEnabled;
+          if (soundEnabled) {
+            const p = puriSong.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(() => {});
+            }
+          }
+        } catch (_err) {
+          // Ignore playback errors
+        }
+      }
+
+      function stopPuriSong() {
+        puriSongWanted = false;
+        if (!puriSong) return;
+        try {
+          puriSong.pause();
+          puriSong.currentTime = 0;
+        } catch (_err) {
+          // Ignore
+        }
+      }
+
+      function stopTsunamiAudio() {
+        stopPuriSong();
+        activeRoarNodes.forEach((node) => {
+          try {
+            if (typeof node.stop === "function") node.stop();
+          } catch (_err) {
+            // Ignore already stopped nodes
+          }
+          try {
+            node.disconnect();
+          } catch (_err) {
+            // Ignore
+          }
+        });
+        activeRoarNodes = [];
+      }
+
+      function startTsunamiRoar() {
+        stopTsunamiAudio();
+        const ctx = ensureAudio();
+        if (!ctx || !masterOut) return;
+        try {
+          const duration = 10.2;
+          const sampleRate = ctx.sampleRate;
+          const bufLen = sampleRate * 3;
+          const noiseBuf = ctx.createBuffer(1, bufLen, sampleRate);
+          const data = noiseBuf.getChannelData(0);
+
+          // Deep brown-weighted ocean wave noise
+          let lastOut = 0;
+          for (let i = 0; i < bufLen; i++) {
+            const white = Math.random() * 2 - 1;
+            lastOut = (lastOut + 0.045 * white) / 1.045;
+            data[i] = Math.max(-1, Math.min(1, lastOut * 4.2));
+          }
+
+          const now = ctx.currentTime;
+
+          // Layer 1: Deep ocean sub-roar
+          const srcLow = ctx.createBufferSource();
+          srcLow.buffer = noiseBuf;
+          srcLow.loop = true;
+
+          const lowFilter = ctx.createBiquadFilter();
+          lowFilter.type = "lowpass";
+          lowFilter.Q.setValueAtTime(1.4, now);
+          lowFilter.frequency.setValueAtTime(140, now);
+          lowFilter.frequency.exponentialRampToValueAtTime(520, now + 1.4);
+          lowFilter.frequency.exponentialRampToValueAtTime(240, now + 5.5);
+          lowFilter.frequency.exponentialRampToValueAtTime(130, now + duration);
+
+          const lowGain = ctx.createGain();
+          lowGain.gain.setValueAtTime(0.01, now);
+          lowGain.gain.linearRampToValueAtTime(0.75, now + 0.7);
+          lowGain.gain.setValueAtTime(0.72, now + 7.2);
+          lowGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          srcLow.connect(lowFilter);
+          lowFilter.connect(lowGain);
+          lowGain.connect(masterOut);
+
+          // Layer 2: Crashing surf crest with wave LFO
+          const srcSurf = ctx.createBufferSource();
+          srcSurf.buffer = noiseBuf;
+          srcSurf.loop = true;
+
+          const surfFilter = ctx.createBiquadFilter();
+          surfFilter.type = "bandpass";
+          surfFilter.Q.setValueAtTime(0.8, now);
+          surfFilter.frequency.setValueAtTime(340, now);
+          surfFilter.frequency.exponentialRampToValueAtTime(1350, now + 1.5);
+          surfFilter.frequency.exponentialRampToValueAtTime(480, now + duration);
+
+          const waveLfo = ctx.createOscillator();
+          const lfoGain = ctx.createGain();
+          waveLfo.type = "sine";
+          waveLfo.frequency.setValueAtTime(0.55, now);
+          lfoGain.gain.setValueAtTime(260, now);
+          waveLfo.connect(lfoGain);
+          lfoGain.connect(surfFilter.frequency);
+
+          const surfGain = ctx.createGain();
+          surfGain.gain.setValueAtTime(0.01, now);
+          surfGain.gain.linearRampToValueAtTime(0.45, now + 0.9);
+          surfGain.gain.setValueAtTime(0.42, now + 7.4);
+          surfGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          srcSurf.connect(surfFilter);
+          surfFilter.connect(surfGain);
+          surfGain.connect(masterOut);
+
+          // Layer 3: Heavy sub-bass rumble oscillator
+          const rumbleOsc = ctx.createOscillator();
+          const rumbleGain = ctx.createGain();
+          rumbleOsc.type = "sine";
+          rumbleOsc.frequency.setValueAtTime(54, now);
+          rumbleOsc.frequency.linearRampToValueAtTime(42, now + duration);
+          rumbleGain.gain.setValueAtTime(0.01, now);
+          rumbleGain.gain.linearRampToValueAtTime(0.32, now + 0.6);
+          rumbleGain.gain.setValueAtTime(0.28, now + 7.2);
+          rumbleGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          rumbleOsc.connect(rumbleGain);
+          rumbleGain.connect(masterOut);
+
+          srcLow.start(now);
+          srcSurf.start(now);
+          waveLfo.start(now);
+          rumbleOsc.start(now);
+
+          srcLow.stop(now + duration + 0.05);
+          srcSurf.stop(now + duration + 0.05);
+          waveLfo.stop(now + duration + 0.05);
+          rumbleOsc.stop(now + duration + 0.05);
+
+          activeRoarNodes.push(
+            srcLow, lowFilter, lowGain,
+            srcSurf, surfFilter, surfGain,
+            waveLfo, lfoGain,
+            rumbleOsc, rumbleGain
+          );
+        } catch (_err) {
+          // Ignore audio errors
+        }
+      }
+
+      function buildPuriGallery() {
+        puriGallery.innerHTML = "";
+        puriPhotos.slice(0, 6).forEach((item) => {
+          const card = document.createElement("figure");
+          card.className = "puri-photo-card";
+
+          const frame = document.createElement("div");
+          frame.className = "puri-photo-frame";
+
+          const img = document.createElement("img");
+          img.src = item.url;
+          img.alt = item.title;
+          img.loading = "eager";
+          img.referrerPolicy = "no-referrer";
+          img.onerror = () => {
+            frame.innerHTML = '<div class="puri-photo-fallback">' + item.title + "</div>";
+          };
+
+          const cap = document.createElement("figcaption");
+          cap.className = "puri-photo-cap";
+          cap.textContent = item.title;
+
+          frame.appendChild(img);
+          card.appendChild(frame);
+          card.appendChild(cap);
+          puriGallery.appendChild(card);
+        });
+      }
+
+      function spawnTsunamiPhoto(index) {
+        const item = puriPhotos[index % puriPhotos.length];
+        const card = document.createElement("figure");
+        card.className = "tsunami-photo";
+
+        const vw = window.innerWidth;
+        let width;
+        let xLeft;
+
+        if (vw < 580) {
+          width = Math.round(Math.min(vw * 0.78, 320));
+          const jitter = (Math.random() - 0.5) * 26;
+          xLeft = Math.round((vw - width) / 2 + jitter);
+        } else if (vw < 980) {
+          const lane = index % 2;
+          width = Math.round(Math.min(vw * 0.41, 330));
+          const laneX = lane === 0 ? vw * 0.06 : vw * 0.53;
+          xLeft = Math.round(laneX + (Math.random() - 0.5) * 24);
+        } else {
+          const lane = index % 3;
+          width = Math.round(Math.min(vw * 0.27, 360));
+          const laneCenters = [vw * 0.05, vw * 0.365, vw * 0.68];
+          xLeft = Math.round(laneCenters[lane] + (Math.random() - 0.5) * 32);
+        }
+
+        const clampedLeft = Math.max(8, Math.min(vw - width - 8, xLeft));
+        const drift = Math.round((Math.random() - 0.5) * 36);
+        const r0 = Math.round((Math.random() - 0.5) * 6);
+        const r1 = Math.round((Math.random() - 0.5) * 4);
+        const r2 = Math.round((Math.random() - 0.5) * 6);
+        const dur = (5.4 + Math.random() * 1.4).toFixed(2);
+
+        card.style.setProperty("--w", width + "px");
+        card.style.setProperty("--x", clampedLeft + "px");
+        card.style.setProperty("--dx", drift + "px");
+        card.style.setProperty("--r0", r0 + "deg");
+        card.style.setProperty("--r1", r1 + "deg");
+        card.style.setProperty("--r2", r2 + "deg");
+        card.style.setProperty("--dur", dur + "s");
+
+        const frame = document.createElement("div");
+        frame.className = "tsunami-photo-frame";
+
+        const img = document.createElement("img");
+        img.src = item.url;
+        img.alt = item.title;
+        img.loading = "eager";
+        img.referrerPolicy = "no-referrer";
+        img.onerror = () => {
+          frame.innerHTML = '<div class="puri-photo-fallback">' + item.title + "</div>";
+        };
+
+        const meta = document.createElement("figcaption");
+        meta.className = "tsunami-photo-meta";
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "tsunami-photo-title";
+        titleSpan.textContent = item.title;
+        const numSpan = document.createElement("span");
+        numSpan.className = "tsunami-photo-num";
+        numSpan.textContent = "#" + (index + 1);
+
+        meta.appendChild(titleSpan);
+        meta.appendChild(numSpan);
+        frame.appendChild(img);
+        card.appendChild(frame);
+        card.appendChild(meta);
+
+        const targetStage = index % 2 === 0 ? tsunamiFront : tsunamiBack;
+        targetStage.appendChild(card);
+
+        card.addEventListener("animationend", () => {
+          card.remove();
+        });
+
+        const count = index + 1;
+        puriLoudTag.textContent = "jai jagannath " + count + " / " + TOTAL_TSUNAMI_PHOTOS;
+        puriCountNote.textContent =
+          count >= TOTAL_TSUNAMI_PHOTOS
+            ? "100 / 100 Darshan complete!"
+            : "Shri Jagannath Ji & Temple: " + count + " / " + TOTAL_TSUNAMI_PHOTOS;
+      }
+
+      function clearPuriTimers() {
+        puriTimers.forEach((id) => clearTimeout(id));
+        puriTimers = [];
+      }
+
+      function closePuriShowcase() {
+        clearPuriTimers();
+        stopTsunamiAudio();
+        puriBackdrop.classList.remove("is-open");
+        tsunamiOceanSurge.classList.remove("is-surging");
+        puriShowcase.classList.remove("is-expanded", "is-centered", "is-hud");
+        puriShowcase.style.display = "none";
+        puriShowcase.style.transform = "";
+        puriShowcase.style.transition = "";
+        tsunamiBack.innerHTML = "";
+        tsunamiFront.innerHTML = "";
+        boxes[1].style.visibility = "";
+      }
+
+      function openPuriShowcase() {
+        clearPuriTimers();
+        stopTsunamiAudio();
+        buildPuriGallery();
+        puriLoudTag.textContent = "jai jagannath 0 / 100";
+        puriCountNote.textContent = "Shri Jagannath Ji & Temple · 100 photos";
+
+        const startRect = boxes[1].getBoundingClientRect();
+        boxes[1].style.visibility = "hidden";
+
+        puriShowcase.classList.remove("is-expanded", "is-centered", "is-hud");
+        puriShowcase.style.transition = "none";
+        puriShowcase.style.display = "flex";
+        puriShowcase.style.transform = "translate(-50%, -50%) scale(1)";
+
+        const finalRect = puriShowcase.getBoundingClientRect();
+        const dx = (startRect.left + startRect.width / 2) - (finalRect.left + finalRect.width / 2);
+        const dy = (startRect.top + startRect.height / 2) - (finalRect.top + finalRect.height / 2);
+        const sx = startRect.width / finalRect.width;
+        const sy = startRect.height / finalRect.height;
+
+        puriShowcase.style.transform =
+          "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) scale(" + sx + ", " + sy + ")";
+
+        void puriShowcase.offsetWidth;
+
+        puriShowcase.style.transition = "";
+        puriBackdrop.classList.add("is-open");
+        playLoudSwell();
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            puriShowcase.style.transform = "translate(-50%, -50%) scale(1)";
+          });
+        });
+
+        puriTimers.push(
+          setTimeout(() => {
+            puriShowcase.style.transition = "none";
+            puriShowcase.classList.add("is-centered", "is-expanded");
+            tsunamiOceanSurge.classList.add("is-surging");
+            startPuriSong();
+
+            const cards = Array.from(puriGallery.querySelectorAll(".puri-photo-card"));
+            cards.forEach((card, idx) => {
+              puriTimers.push(
+                setTimeout(() => {
+                  card.classList.add("is-revealed");
+                }, 80 + idx * 140)
+              );
+            });
+
+            // Dock center banner neatly to top HUD after initial preview so full center screen stays clear for big photos
+            puriTimers.push(
+              setTimeout(() => {
+                puriShowcase.classList.add("is-hud");
+              }, 1100)
+            );
+
+            // Launch 100 big, readable Jagannath Ji & Temple photos upward in clean lanes
+            const stepMs = window.innerWidth < 580 ? 820 : window.innerWidth < 980 ? 520 : 420;
+            for (let i = 0; i < TOTAL_TSUNAMI_PHOTOS; i++) {
+              const launchDelay = 250 + i * stepMs;
+              puriTimers.push(
+                setTimeout(() => {
+                  spawnTsunamiPhoto(i);
+                }, launchDelay)
+              );
+            }
+          }, 1150)
+        );
+      }
+
+      function getRandomInt(max) {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const arr = new Uint32Array(1);
+          window.crypto.getRandomValues(arr);
+          return arr[0] % max;
+        }
+        return Math.floor(Math.random() * max);
+      }
+
+      function getTargetIndex() {
+        const cfg = window.TRIP_SPIN_CONFIG || {};
+        const selected = Number(cfg.selectedBox);
+        if (Number.isInteger(selected) && selected >= 1 && selected <= boxes.length) {
+          return selected - 1;
+        }
+        return getRandomInt(boxes.length);
+      }
+
+      function resetStates() {
+        boxes.forEach((box) => box.classList.remove("is-active", "is-winner", "is-dimmed"));
+        pickedLine.classList.remove("is-shown");
+        pickedLine.textContent = "";
+      }
+
+      function setActive(index) {
+        boxes.forEach((box, i) => {
+          box.classList.toggle("is-active", i === index);
+        });
+      }
+
+      function stopOnWinner(winnerIndex) {
+        boxes.forEach((box, i) => {
+          box.classList.remove("is-active");
+          if (i === winnerIndex) {
+            box.classList.add("is-winner");
+          } else {
+            box.classList.add("is-dimmed");
+          }
+        });
+
+        pickedLine.textContent = "locked in → " + names[winnerIndex];
+        pickedLine.classList.add("is-shown");
+
+        isSpinning = false;
+        spinBtn.disabled = false;
+        spinBtn.textContent = "spin";
+
+        if (winnerIndex === 1) {
+          playSelectChime();
+          puriTimers.push(setTimeout(openPuriShowcase, 300));
+        } else {
+          playSelectChime();
+        }
+      }
+
+      function runSpin() {
+        if (isSpinning) return;
+        closePuriShowcase();
+        ensureAudio();
+        primePuriSong();
+        isSpinning = true;
+        spinBtn.disabled = true;
+        spinBtn.textContent = "...";
+        resetStates();
+        pointerRing.classList.add("is-visible");
+
+        const targetIndex = getTargetIndex();
+        const fullLoops = 3 + getRandomInt(2);
+        const delta = (targetIndex - currentIndex + boxes.length) % boxes.length;
+        const totalSteps = fullLoops * boxes.length + (delta === 0 ? boxes.length : delta);
+
+        let step = 0;
+
+        function nextHop() {
+          step += 1;
+          currentIndex = (currentIndex + 1) % boxes.length;
+          pointerAngle += 90;
+
+          pointerRing.style.transform = "rotate(" + pointerAngle + "deg)";
+          setActive(currentIndex);
+
+          const progress = step / totalSteps;
+          playSpinTick(progress);
+
+          if (step >= totalSteps) {
+            setTimeout(() => stopOnWinner(currentIndex), 200);
+            return;
+          }
+
+          const delay = Math.round(55 + Math.pow(progress, 2.5) * 380);
+          setTimeout(nextHop, delay);
+        }
+
+        setTimeout(nextHop, 20);
+      }
+
+      soundToggle.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        soundToggle.setAttribute("aria-pressed", String(soundEnabled));
+        soundToggle.setAttribute("aria-label", soundEnabled ? "Mute sound" : "Unmute sound");
+        soundOnIcon.style.display = soundEnabled ? "block" : "none";
+        soundOffIcon.style.display = soundEnabled ? "none" : "block";
+        if (soundEnabled) {
+          ensureAudio();
+          playSpinTick(0);
+          if (puriSongWanted && puriSong) {
+            puriSong.muted = false;
+            const p = puriSong.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          }
+        } else {
+          if (puriSong) puriSong.muted = true;
+          activeRoarNodes.forEach((node) => {
+            try {
+              if (typeof node.stop === "function") node.stop();
+            } catch (_err) {}
+          });
+          activeRoarNodes = [];
+        }
+      });
+
+      spinBtn.addEventListener("click", runSpin);
+      puriCloseBtn.addEventListener("click", closePuriShowcase);
+      puriBackdrop.addEventListener("click", closePuriShowcase);
+      puriRespinBtn.addEventListener("click", runSpin);
+      puriHudRespinBtn.addEventListener("click", runSpin);
+
+      window.addEventListener("load", () => {
+        puriPhotos.forEach((item) => {
+          const pre = new Image();
+          pre.referrerPolicy = "no-referrer";
+          pre.src = item.url;
+        });
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.code === "Escape" && puriBackdrop.classList.contains("is-open")) {
+          closePuriShowcase();
+          return;
+        }
+        if (event.code === "Space" && document.activeElement !== spinBtn && document.activeElement !== soundToggle) {
+          event.preventDefault();
+          runSpin();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
